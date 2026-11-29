@@ -1,0 +1,12 @@
+{
+  "name": "sample-tasks",
+  "version": "1.0.0",
+  "description": "A tiny task list web app with no dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

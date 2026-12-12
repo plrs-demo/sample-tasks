@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+printf 'initial PATH=%s\n' "$PATH"
+test "$PATH" = /usr/local/bin:/usr/bin:/bin
+test "$(command -v polaris)" = /usr/local/bin/polaris
+test "$(node -p process.execPath)" = /usr/local/bin/node
+test ! /usr/local/bin/node -ef /usr/local/polaris/bin/node
+
+version=v22.22.0
+release="node-${version}-linux-x64"
+archive="$release.tar.xz"
+tools="$(mktemp -d)"
+trap 'rm -rf -- "$tools"' EXIT
+curl -fsSL "https://nodejs.org/dist/$version/$archive" -o "$tools/$archive"
+(
+  cd "$tools"
+  printf '%s  %s\n' '9aa8e9d2298ab68c600bd6fb86a6c13bce11a4eca1ba9b39d79fa021755d7c37' "$archive" | sha256sum --check
+)
+tar -xJf "$tools/$archive" -C "$tools" "$release/bin/node"
+export PATH="$tools/$release/bin:$PATH"
+hash -r
+test "$(node --version)" = "$version"
+test "$(node -p process.execPath)" = "$tools/$release/bin/node"
+printf 'project-node-proof node=%s public=/usr/local/bin/node\n' "$version"

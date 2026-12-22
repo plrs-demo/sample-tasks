@@ -12,6 +12,6 @@ small JSON API, and keeps tasks in memory.
 
 ## Contributing
 
-To propose a change, open a pull request with a short description of what you
-changed and why. Include any relevant test results and link to an issue if one
-exists.
+Before opening a pull request, run the tests with `npm test`. In the pull request,
+briefly describe what changed and why, include any relevant test results, and
+link to an issue if one exists.

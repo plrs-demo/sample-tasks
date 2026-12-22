@@ -9,3 +9,7 @@ small JSON API, and keeps tasks in memory.
 - `tasks.js` holds the in-memory task store.
 - `public/index.html` is the page.
 - `test/` has tests for the task store.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

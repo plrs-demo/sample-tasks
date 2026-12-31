@@ -2,6 +2,7 @@
 
 A tiny task list web app with no dependencies. It serves a single page and a
 small JSON API, and keeps tasks in memory.
+Run `npm start` from the repository root with Node.js 20 or later.
 
 ## Files
 
